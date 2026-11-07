@@ -7,5 +7,5 @@ All of this is lab work on my own equipment and accounts.
 | Project | Status |
 |---|---|
 | [01 Kali testing appliance](01-kali-appliance/README.md) | Done |
-| 02 WireGuard and reverse SSH tunnels | In progress |
+| [02 WireGuard and reverse SSH tunnels](02-tunnels/README.md) | Done |
 | 03 AWS read-only audit role and Prowler | Planned |
