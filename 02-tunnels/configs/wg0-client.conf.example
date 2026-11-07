@@ -1,0 +1,12 @@
+# Appliance (Kali): sanitized example. Real file lives at /etc/wireguard/wg0.conf, mode 600.
+# Never commit the real file. In the lab the private key was read from a file on disk, not pasted.
+[Interface]
+Address = 10.10.0.2/24
+PrivateKey = <CLIENT_PRIVATE_KEY>
+
+[Peer]
+# Home base
+PublicKey = <SERVER_PUBLIC_KEY>
+Endpoint = 192.168.50.4:51820
+AllowedIPs = 10.10.0.0/24
+PersistentKeepalive = 25

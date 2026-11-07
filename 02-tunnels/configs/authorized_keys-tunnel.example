@@ -1,0 +1,3 @@
+# Home base (Ubuntu): one line in ~/.ssh/authorized_keys for the appliance's tunnel key.
+# The options in front restrict the key to opening the 2222 listener and nothing else.
+restrict,port-forwarding,permitlisten="localhost:2222",command="/bin/false" ssh-ed25519 <TUNNEL_PUBLIC_KEY> kali-tunnel

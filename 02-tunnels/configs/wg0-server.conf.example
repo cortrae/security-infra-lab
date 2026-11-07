@@ -1,0 +1,11 @@
+# Home base (Ubuntu): sanitized example. Real file lives at /etc/wireguard/wg0.conf, mode 600.
+# Never commit the real file. In the lab the private key was read from a file on disk, not pasted.
+[Interface]
+Address = 10.10.0.1/24
+ListenPort = 51820
+PrivateKey = <SERVER_PRIVATE_KEY>
+
+[Peer]
+# Kali appliance
+PublicKey = <CLIENT_PUBLIC_KEY>
+AllowedIPs = 10.10.0.2/32

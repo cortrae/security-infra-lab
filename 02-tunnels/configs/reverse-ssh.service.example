@@ -1,0 +1,16 @@
+# Appliance (Kali): /etc/systemd/system/reverse-ssh.service
+# Replace <user> with the account on the home base that owns the tunnel key's authorized_keys line.
+[Unit]
+Description=Reverse SSH tunnel to home base
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=kali
+Environment=AUTOSSH_GATETIME=0
+ExecStart=/usr/bin/autossh -M 0 -N -i /home/kali/.ssh/id_ed25519_tunnel -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=yes -R 2222:127.0.0.1:22 <user>@192.168.50.4
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
