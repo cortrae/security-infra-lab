@@ -1,0 +1,54 @@
+Read-only AWS audit access verification
+Date: 2026-12-30 14:58 CST
+Account: <account-id>
+auditor = IAM user prowler-auditor; audit-role = ProwlerAuditRole (SecurityAudit + ViewOnlyAccess)
+
+== Auditor user identity
+$ aws sts get-caller-identity --profile auditor --output json
+Result: allowed
+Details: arn:aws:iam::<account-id>:user/prowler-auditor
+Expected: allowed -> PASS
+
+== Auditor user reading IAM directly
+$ aws iam list-users --profile auditor --output json
+Result: AccessDenied
+Details: An error occurred (AccessDenied) when calling the ListUsers operation: User: arn:aws:iam::<account-id>:user/prowler-auditor is not authorized to perform: iam:ListUsers on resource: arn:aws:iam::<account-id>:user/ because no identity-based policy allows the iam:ListUsers action. Go to https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/authorization-details/e933657khik29ztghgom7tifx for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: e933657khik29ztghgom7tifx
+Expected: AccessDenied -> PASS
+
+== Audit role assumed with external ID
+$ aws sts get-caller-identity --profile audit-role --output json
+Result: allowed
+Details: arn:aws:sts::<account-id>:assumed-role/ProwlerAuditRole/prowler-verify
+Expected: allowed -> PASS
+
+== Audit role reading IAM
+$ aws iam list-users --profile audit-role --output json
+Result: allowed
+Details: IAM users: prowler-auditor
+Expected: allowed -> PASS
+
+== Audit role listing S3 buckets
+$ aws s3api list-buckets --profile audit-role --output json
+Result: allowed
+Details: S3 buckets returned: 0
+Expected: allowed -> PASS
+
+== Audit role creating an IAM user
+$ aws iam create-user --user-name lab-should-fail --profile audit-role --output json
+Result: AccessDenied
+Details: An error occurred (AccessDenied) when calling the CreateUser operation: User: arn:aws:sts::<account-id>:assumed-role/ProwlerAuditRole/prowler-verify is not authorized to perform: iam:CreateUser on resource: arn:aws:iam::<account-id>:user/lab-should-fail because no identity-based policy allows the iam:CreateUser action. Go to https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/authorization-details/6axnkcb8kkoacq5fnj5pt9cve for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: 6axnkcb8kkoacq5fnj5pt9cve
+Expected: AccessDenied -> PASS
+
+== Audit role creating an S3 bucket
+$ aws s3api create-bucket --bucket lab-should-fail-7792edb7fc43f686 --region us-east-2 --create-bucket-configuration LocationConstraint=us-east-2 --profile audit-role --output json
+Result: AccessDenied
+Details: An error occurred (AccessDenied) when calling the CreateBucket operation: User: arn:aws:sts::<account-id>:assumed-role/ProwlerAuditRole/prowler-verify is not authorized to perform: s3:CreateBucket on resource: "arn:aws:s3:::lab-should-fail-7792edb7fc43f686" because no identity-based policy allows the s3:CreateBucket action
+Expected: AccessDenied -> PASS
+
+== Assume audit role without external ID
+$ aws sts assume-role --role-arn arn:aws:iam::<account-id>:role/ProwlerAuditRole --role-session-name no-external-id --profile auditor --output json
+Result: AccessDenied
+Details: An error occurred (AccessDenied) when calling the AssumeRole operation: User: arn:aws:iam::<account-id>:user/prowler-auditor is not authorized to perform: sts:AssumeRole on resource: arn:aws:iam::<account-id>:role/ProwlerAuditRole. Go to https://us-east-2.console.aws.amazon.com/iam/home?region=us-east-2#/authorization-details/4ezbhvi4vlwxok96duqe3w9bx for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: 4ezbhvi4vlwxok96duqe3w9bx
+Expected: AccessDenied -> PASS
+
+Verification complete: ALL CHECKS PASSED

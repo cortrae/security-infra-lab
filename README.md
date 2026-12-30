@@ -8,4 +8,4 @@ All of this is lab work on my own equipment and accounts.
 |---|---|
 | [01 Kali testing appliance](01-kali-appliance/README.md) | Done |
 | [02 WireGuard and reverse SSH tunnels](02-tunnels/README.md) | Done |
-| 03 AWS read-only audit role and Prowler | Planned |
+| [03 AWS read-only audit role and Prowler](03-aws-audit-prowler/README.md) | Done |
