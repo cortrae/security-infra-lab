@@ -1,0 +1,9 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {"Sid": "CreateLogStream", "Effect": "Allow", "Action": "logs:CreateLogStream",
+     "Resource": "arn:aws:logs:us-east-2:<account-id>:log-group:/aws/cloudtrail/lab-trail:log-stream:*"},
+    {"Sid": "PutLogEvents", "Effect": "Allow", "Action": "logs:PutLogEvents",
+     "Resource": "arn:aws:logs:us-east-2:<account-id>:log-group:/aws/cloudtrail/lab-trail:log-stream:*"}
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "eventVersion": "1.11",
+  "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "<principal-id>",
+    "accountId": "<account-id>",
+    "accessKeyId": "",
+    "userName": "lab-admin"
+  },
+  "eventTime": "2026-12-30T21:59:36Z",
+  "eventSource": "signin.amazonaws.com",
+  "eventName": "ConsoleLogin",
+  "awsRegion": "us-east-2",
+  "sourceIPAddress": "<source-ip>",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "errorMessage": "Failed authentication",
+  "requestParameters": null,
+  "responseElements": {
+    "ConsoleLogin": "Failure"
+  },
+  "additionalEventData": {
+    "LoginTo": "https://console.aws.amazon.com/console/home?region=us-east-2",
+    "MobileVersion": "No",
+    "MFAUsed": "Yes"
+  },
+  "eventID": "b445584b-cd2c-40ae-b64c-4aae45feb196",
+  "readOnly": false,
+  "eventType": "AwsConsoleSignIn",
+  "managementEvent": true,
+  "recipientAccountId": "<account-id>",
+  "eventCategory": "Management",
+  "tlsDetails": {
+    "tlsVersion": "TLSv1.3",
+    "cipherSuite": "TLS_AES_128_GCM_SHA256",
+    "clientProvidedHostHeader": "us-east-2.signin.aws.amazon.com"
+  }
+}
