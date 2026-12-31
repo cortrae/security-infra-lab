@@ -1,0 +1,43 @@
+From: AWS Notifications <no-reply@sns.amazonaws.com>
+To: <security-email>
+Subject: ALARM: "cis-root-account-usage" in US East (Ohio)
+Date: 2026-12-30T21:34:57Z
+
+You are receiving this email because your Amazon CloudWatch Alarm "cis-root-account-usage" in the US East (Ohio) region has entered the ALARM state, because "Threshold Crossed: 1 datapoint [4.0 (30/12/26 21:29:00)] was greater than or equal to the threshold (1.0)." at "Wednesday 30 December, 2026 21:34:57 UTC".
+
+View this alarm in the AWS Management Console:
+https://us-east-2.console.aws.amazon.com/cloudwatch/deeplink.js?region=us-east-2#alarmsV2:alarm/cis-root-account-usage
+
+Alarm Details:
+- Name:                       cis-root-account-usage
+- Description:                CIS: root-account-usage
+- State Change:               OK -> ALARM
+- Reason for State Change:    Threshold Crossed: 1 datapoint [4.0 (30/12/26 21:29:00)] was greater than or equal to the threshold (1.0).
+- Timestamp:                  Wednesday 30 December, 2026 21:34:57 UTC
+- AWS Account:                <account-id>
+- Alarm Arn:                  arn:aws:cloudwatch:us-east-2:<account-id>:alarm:cis-root-account-usage
+
+Threshold:
+- The alarm is in the ALARM state when the metric is GreaterThanOrEqualToThreshold 1.0 for at least 1 of the last 1 period(s) of 300 seconds. 
+
+Monitored Metric:
+- MetricNamespace:                     CISBenchmark
+- MetricName:                          root-account-usage
+- Dimensions:                          
+- Period:                              300 seconds
+- Statistic:                           Sum
+- Unit:                                not specified
+- TreatMissingData:                    notBreaching
+
+
+State Change Actions:
+- OK: 
+- ALARM: [arn:aws:sns:us-east-2:<account-id>:lab-security-alarms]
+- INSUFFICIENT_DATA: 
+
+
+--
+If you wish to stop receiving notifications from this topic, please click or visit the link below to unsubscribe:
+https://sns.us-east-2.amazonaws.com/unsubscribe-v2.html?SubscriptionArn=arn:aws:sns:us-east-2:<account-id>:lab-security-alarms:<subscription-id>&Endpoint=<security-email>
+
+Please do not reply directly to this email. If you have any questions or comments regarding this email, please contact us at https://aws.amazon.com/support
